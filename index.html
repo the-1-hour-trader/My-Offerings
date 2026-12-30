@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 1 Hour Trader ⏱️ | Tamil Trading with AI Dev</title>
-<meta name="description" content="Free resources from The 1 Hour Trader. Get the Claude prompts I use to find trading mistakes in a P&L report.">
+<meta name="description" content="Free resources from The 1 Hour Trader: Claude prompts to find trading mistakes in your P&L, a post-profit checklist and an OI cheat sheet.">
 <meta property="og:title" content="The 1 Hour Trader ⏱️ | Tamil Trading with AI Dev">
-<meta property="og:description" content="Find your trading mistakes with Claude. Free prompts and a PDF guide.">
+<meta property="og:description" content="Free PDFs: Claude prompts for your P&amp;L, a post-profit checklist and an OI cheat sheet.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://the-1-hour-trader.github.io/My-Offerings/">
 <meta property="og:image" content="https://the-1-hour-trader.github.io/My-Offerings/assets/share.jpg">
@@ -16,6 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://the-1-hour-trader.github.io/My-Offerings/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d6b4b'/><text x='32' y='44' font-family='Arial' font-weight='700' font-size='32' fill='white' text-anchor='middle'>1H</text></svg>">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -33,6 +36,9 @@
     --on-accent: #ffffff;
     --warn-bg: #fff6e0;
     --warn-border: #edd9a3;
+    --bear: #b42318;
+    --bear-bg: #fdecea;
+    --caution: #8a5a00;
     --shadow: 0 1px 2px rgba(16, 32, 24, .06), 0 4px 16px rgba(16, 32, 24, .05);
   }
   @media (prefers-color-scheme: dark) {
@@ -49,6 +55,9 @@
       --on-accent: #08130e;
       --warn-bg: #2a2416;
       --warn-border: #4a3f22;
+      --bear: #f97066;
+      --bear-bg: #3a1d1a;
+      --caution: #f0b429;
       --shadow: none;
     }
   }
@@ -65,6 +74,9 @@
     --on-accent: #08130e;
     --warn-bg: #2a2416;
     --warn-border: #4a3f22;
+    --bear: #f97066;
+    --bear-bg: #3a1d1a;
+    --caution: #f0b429;
     --shadow: none;
   }
 
@@ -94,6 +106,17 @@
   .profile-text { padding-top: 40px; }
   .profile .brand { font-size: 18px; color: var(--text); }
   .tagline { font-size: 14px; color: var(--muted); }
+  .theme-toggle {
+    margin-left: auto; margin-top: 40px; display: inline-flex; align-items: center; gap: 6px;
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 6px 12px 6px 10px;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .theme-toggle svg { width: 16px; height: 16px; }
+  .theme-toggle .i-sun { display: none; }
+  html.is-dark .theme-toggle .i-sun { display: block; }
+  html.is-dark .theme-toggle .i-moon { display: none; }
+  html.theme-switching *, html.theme-switching *::before { transition: none !important; }
   .social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
   .social a {
     display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600;
@@ -135,25 +158,23 @@
   header p.lead { color: var(--muted); margin: 0; max-width: 560px; }
 
   /* Tabs */
-  .tabs {
-    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
-    border-bottom: 1px solid var(--border); margin-top: 28px;
-  }
-  .tabs::-webkit-scrollbar { display: none; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
   .tab {
-    appearance: none; background: none; border: 0; cursor: pointer;
+    appearance: none; cursor: pointer; white-space: nowrap;
     font: inherit; font-size: 15px; font-weight: 500; color: var(--muted);
-    padding: 10px 4px 12px; margin-right: 16px; white-space: nowrap;
-    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    padding: 8px 16px; border: 1px solid var(--border); border-radius: 99px;
+    background: var(--surface); transition: border-color .15s, color .15s;
   }
-  .tab:hover { color: var(--text); }
-  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
-  .tab:disabled { cursor: default; opacity: .55; }
-  .tab:disabled:hover { color: var(--muted); }
+  .tab:hover { color: var(--text); border-color: var(--text); }
+  .tab[aria-selected="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
   .tab .pill {
     font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px;
     background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: 1px;
   }
+  .tab[aria-selected="true"] .pill { background: rgba(255, 255, 255, .22); color: var(--on-accent); }
+  .tab:disabled { cursor: default; opacity: .65; border-style: dashed; background: transparent; }
+  .tab:disabled:hover { color: var(--muted); border-color: var(--border); }
+  .pill-soon { background: transparent !important; color: var(--muted) !important; border: 1px dashed var(--muted); }
 
   /* Pane */
   .pane { padding: 28px 0 8px; }
@@ -236,6 +257,72 @@
   .copy:hover { border-color: var(--accent); color: var(--accent); }
   .copy.done { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
+
+  /* Checklist */
+  ol.checklist li strong { display: block; }
+  ol.checklist li span { display: block; color: var(--muted); font-size: 15px; }
+  .note-calm { background: var(--accent-soft); border-color: transparent; }
+  .fine { font-size: 13px; color: var(--muted); font-style: italic; }
+
+  /* OI table */
+  .oi-table { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); margin-top: 12px; }
+  .oi-row { display: grid; grid-template-columns: minmax(290px, 1.4fr) 1.5fr auto; gap: 14px; align-items: center; padding: 14px 16px; border-top: 1px solid var(--border); }
+  .oi-row:first-child { border-top: 0; }
+  .oi-head { background: var(--prompt-bg); font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; padding: 10px 16px; }
+  .oi-sig { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; font-weight: 600; background: var(--prompt-bg); border: 1px solid var(--border); border-radius: 8px; padding: 3px 8px; white-space: nowrap; }
+  .chip em { font-style: normal; font-weight: 400; color: var(--muted); }
+  .oi-mean { font-size: 15px; }
+  .bias { display: inline-block; font-size: 13px; font-weight: 700; border-radius: 99px; padding: 4px 12px; white-space: nowrap; }
+  .bias-bear { background: var(--bear-bg); color: var(--bear); }
+  .bias-bull { background: var(--accent-soft); color: var(--accent); }
+  .bias-neutral { background: var(--prompt-bg); color: var(--muted); }
+  .bias-caution { background: var(--warn-bg); color: var(--caution); }
+  ul.rules { list-style: none; padding: 0; margin: 12px 0 16px; display: grid; gap: 8px; }
+  ul.rules li { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-weight: 500; }
+  ul.rules li span { color: var(--accent); margin: 0 6px; }
+
+
+  /* Offer cards */
+  .list-intro { color: var(--muted); margin: 0 0 16px; }
+  .inapp-list { margin: 0 0 16px; }
+  .offer-list { display: grid; gap: 14px; margin-bottom: 16px; }
+  .offer-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: var(--shadow); overflow: hidden; transition: border-color .15s;
+  }
+  .offer-card:not(.offer-soon):hover { border-color: var(--accent); }
+  .offer-main { display: flex; gap: 16px; padding: 16px; text-decoration: none; color: inherit; }
+  .thumb {
+    width: 84px; height: 112px; flex: none; object-fit: cover; object-position: top;
+    border-radius: 6px; border: 1px solid var(--border); background: #fff;
+  }
+  .offer-body { min-width: 0; }
+  .offer-body h3 { font-size: 18px; line-height: 1.3; margin: 2px 0 6px; }
+  .offer-body p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .offer-actions {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; border-top: 1px solid var(--border); background: var(--prompt-bg);
+  }
+  .offer-more { font-weight: 600; font-size: 14px; color: var(--accent); text-decoration: none; }
+  .offer-more:hover { text-decoration: underline; }
+  .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 99px; }
+  .btn-sm svg { width: 16px; height: 16px; }
+  .offer-soon { display: flex; gap: 16px; padding: 16px; border-style: dashed; background: transparent; box-shadow: none; }
+  .offer-soon .offer-body h3 { color: var(--muted); }
+  .offer-soon a { color: var(--accent); font-weight: 600; }
+  .soon-icon {
+    width: 84px; height: 84px; flex: none; border-radius: 12px; border: 1px dashed var(--border);
+    display: grid; place-items: center; font-size: 28px; color: var(--accent);
+  }
+  .back {
+    display: inline-flex; align-items: center; gap: 6px; margin-bottom: 16px;
+    font-weight: 600; font-size: 14px; color: var(--accent); text-decoration: none;
+    padding: 6px 12px 6px 8px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface);
+  }
+  .back:hover { border-color: var(--accent); }
+  .detail[hidden], #offer-list[hidden] { display: none; }
+
   .cta-end {
     margin-top: 48px; text-align: center; background: var(--surface);
     border: 1px solid var(--border); border-radius: 16px; padding: 28px 20px;
@@ -246,6 +333,10 @@
   footer { padding: 40px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
 
   @media (max-width: 640px) {
+    .oi-row { grid-template-columns: 1fr auto; }
+    .oi-sig { grid-column: 1 / -1; }
+    .oi-head { display: none; }
+    .oi-row:nth-child(2) { border-top: 0; }
     .banner { aspect-ratio: 16 / 9; object-position: 38% center; }
     .cards { grid-template-columns: 1fr; }
     .about-card { flex-direction: column; text-align: center; }
@@ -253,6 +344,12 @@
   @media (max-width: 520px) {
     .profile { margin-top: -36px; }
     .avatar { width: 76px; height: 76px; }
+    .tab { padding: 7px 14px; font-size: 14px; }
+    .thumb { width: 66px; height: 88px; }
+    .soon-icon { width: 66px; height: 66px; }
+    .offer-main { gap: 14px; padding: 14px; }
+    .offer-body h3 { font-size: 17px; }
+    .offer-actions { padding: 10px 14px; }
     .hero-card { padding: 20px; }
     .actions .btn { flex: 1 1 100%; }
     .prompt-text { padding-right: 0; padding-top: 28px; }
@@ -271,6 +368,11 @@
     <div class="profile-text">
       <div class="tagline">Tamil Trading with AI Dev</div>
     </div>
+    <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
   </div>
   <h1>Trade less. Review more.</h1>
   <p class="lead">I’m a part-time options trader. In my videos I look at my own trades honestly, and I use AI tools like Claude to find what is really costing me money. Everything I share on Instagram lives here, free.</p>
@@ -285,19 +387,80 @@
     </a>
   </div>
 
-  <nav class="tabs" role="tablist" aria-label="Offerings">
-    <button class="tab" role="tab" id="tab-pnl-prompts" aria-controls="pnl-prompts" aria-selected="true">
-      P&amp;L prompts<span class="pill">Free PDF</span>
-    </button>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" id="tab-offerings" aria-controls="offerings" aria-selected="true">My offerings<span class="pill">Free</span></button>
     <button class="tab" role="tab" id="tab-about" aria-controls="about" aria-selected="false">About me</button>
-    <button class="tab" role="tab" disabled aria-disabled="true">More coming soon</button>
   </nav>
 </header>
 
 <main class="wrap">
 
-  <!-- ============ OFFERING: P&L prompts ============ -->
-  <section class="pane" id="pnl-prompts" role="tabpanel" aria-labelledby="tab-pnl-prompts">
+  <!-- ============ MY OFFERINGS ============ -->
+  <section class="pane" id="offerings" role="tabpanel" aria-labelledby="tab-offerings">
+
+    <div id="offer-list">
+    <p class="list-intro">Free PDFs from my videos. Tap a card to read it here, or tap <strong>Free PDF</strong> to download.</p>
+    <div class="inapp inapp-list" hidden>
+      <span aria-hidden="true">💡</span>
+      <div><strong>Opened from Instagram?</strong>Instagram’s browser may not save PDFs. Tap <b>⋯</b> at the top right and choose <b>Open in external browser</b>.</div>
+    </div>
+    <div class="offer-list">
+      <article class="offer-card">
+        <a class="offer-main" href="#pnl-prompts">
+          <img class="thumb" src="assets/thumb-pnl.jpg" alt="" width="240" height="320" loading="lazy">
+          <div class="offer-body">
+            <div class="eyebrow">Free PDF · 6 pages</div>
+            <h3>Find your trading mistakes with Claude</h3>
+            <p>The 3 prompts from my P&amp;L video, plus updated versions to try on your own report.</p>
+          </div>
+        </a>
+        <div class="offer-actions">
+          <a class="offer-more" href="#pnl-prompts">See details <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary btn-sm" href="downloads/claude-pnl-prompts.pdf" download="Claude PnL Prompts - The 1 Hour Trader.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Free PDF</a>
+        </div>
+      </article>
+      <article class="offer-card">
+        <a class="offer-main" href="#post-profit-checklist">
+          <img class="thumb" src="assets/thumb-checklist.jpg" alt="" width="240" height="320" loading="lazy">
+          <div class="offer-body">
+            <div class="eyebrow">Free PDF · 1 page</div>
+            <h3>Post-Profit Checklist</h3>
+            <p>8 checks to protect your process after a winning streak, before your next trade.</p>
+          </div>
+        </a>
+        <div class="offer-actions">
+          <a class="offer-more" href="#post-profit-checklist">See details <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary btn-sm" href="downloads/post-profit-checklist.pdf" download="Post-Profit Checklist - The 1 Hour Trader.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Free PDF</a>
+        </div>
+      </article>
+      <article class="offer-card">
+        <a class="offer-main" href="#oi-cheat-sheet">
+          <img class="thumb" src="assets/thumb-oi.jpg" alt="" width="240" height="320" loading="lazy">
+          <div class="offer-body">
+            <div class="eyebrow">Free PDF · 1 page</div>
+            <h3>Open Interest (OI) Cheat Sheet</h3>
+            <p>Read call and put OI change together, in less than 2 minutes.</p>
+          </div>
+        </a>
+        <div class="offer-actions">
+          <a class="offer-more" href="#oi-cheat-sheet">See details <span aria-hidden="true">→</span></a>
+          <a class="btn btn-primary btn-sm" href="downloads/oi-change-cheat-sheet.pdf" download="OI Cheat Sheet - The 1 Hour Trader.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Free PDF</a>
+        </div>
+      </article>
+      <article class="offer-card offer-soon">
+        <div class="soon-icon" aria-hidden="true">✦</div>
+        <div class="offer-body">
+          <div class="eyebrow">Coming soon</div>
+          <h3>More to come</h3>
+          <p>A new free resource is on the way. <a href="https://www.instagram.com/1_hour_options_trader/" target="_blank" rel="noopener">Follow on Instagram</a> to get it first.</p>
+        </div>
+      </article>
+    </div>
+    </div>
+
+    <!-- ============ DETAIL: P&L prompts ============ -->
+    <section class="detail" id="pnl-prompts" hidden>
+    <a class="back" href="#offerings"><span aria-hidden="true">←</span> All offerings</a>
 
     <div class="hero-card">
       <div class="eyebrow">Free PDF · 6 pages</div>
@@ -456,7 +619,123 @@ Tell me one thing that got better and one thing that got worse. Keep it short.</
       </a>
     </div>
   </section>
-  <!-- ============ /OFFERING ============ -->
+    <!-- ============ /DETAIL ============ -->
+
+  <!-- ============ DETAIL: Post-profit checklist ============ -->
+    <section class="detail" id="post-profit-checklist" hidden>
+    <a class="back" href="#offerings"><span aria-hidden="true">←</span> All offerings</a>
+
+    <div class="hero-card">
+      <div class="eyebrow">Free PDF · 1 page</div>
+      <h2>Post-Profit Checklist</h2>
+      <p>A practical reflection sheet for periods of consecutive profitable trades. Read it after a winning streak, before your next trade.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="downloads/post-profit-checklist.pdf" download="Post-Profit Checklist - The 1 Hour Trader.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Get PDF
+        </a>
+        <a class="btn btn-secondary" href="downloads/post-profit-checklist.pdf" target="_blank" rel="noopener">View PDF</a>
+      </div>
+      <div class="meta">No sign-up. 52 KB. The full checklist is also below.</div>
+      <div class="inapp" hidden>
+        <span aria-hidden="true">💡</span>
+        <div><strong>Opened from Instagram?</strong>Instagram’s browser may not save the PDF. Tap <b>⋯</b> at the top right and choose <b>Open in external browser</b>, then tap Get PDF again. Or just read the checklist below.</div>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="note note-calm">A winning streak does not guarantee that the next trade will be profitable. Use this checklist to protect your process, risk limits and decision-making—not to predict the next outcome.</div>
+      <h3 style="margin-top:28px">The complete checklist</h3>
+      <ol class="steps checklist">
+        <li><strong>Don't increase your position size</strong><span>A few profitable trades are not a reason to suddenly take bigger risks. Keep your position size within your pre-decided risk plan.</span></li>
+        <li><strong>Learn to accept losses</strong><span>Be mentally prepared for the next trade to lose. Accept a planned, manageable loss without revenge trading, chasing the market or trying to recover it immediately.</span></li>
+        <li><strong>Don't force trades</strong><span>You don't need to trade every session. If your setup is not present, skip the trade. Protecting capital is also a decision.</span></li>
+        <li><strong>Stick to your strategy</strong><span>Don't change your entry, exit or confirmation rules just because recent trades worked. Follow the same tested process.</span></li>
+        <li><strong>Respect your stop loss</strong><span>Set your stop loss before entering and don't widen or remove it to avoid being wrong. Keep the loss within your predefined risk.</span></li>
+        <li><strong>Don't raise your daily profit target impulsively</strong><span>Avoid extending your trading session or taking extra trades simply because you're having a good day. Follow your planned limits.</span></li>
+        <li><strong>Review whether the profits came from good decisions</strong><span>Look back at your recent trades. Did you follow your setup and risk rules, or did you get lucky despite breaking them? Judge the process, not just the P&amp;L.</span></li>
+        <li><strong>Take a break and reset</strong><span>If you notice excitement, urgency or overconfidence, step away. A short break can help you return with a clearer mindset.</span></li>
+      </ol>
+      <p class="fine">A personal trading-discipline resource. It is educational, not a trading signal or a guarantee of profits.</p>
+    </section>
+  </section>
+    <!-- ============ /DETAIL ============ -->
+
+  <!-- ============ DETAIL: OI cheat sheet ============ -->
+    <section class="detail" id="oi-cheat-sheet" hidden>
+    <a class="back" href="#offerings"><span aria-hidden="true">←</span> All offerings</a>
+
+    <div class="hero-card">
+      <div class="eyebrow">Free PDF · 1 page</div>
+      <h2>Open Interest (OI) Cheat Sheet</h2>
+      <p>Understand OI and change in OI in less than 2 minutes, with a simple table to read call and put OI together.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="downloads/oi-change-cheat-sheet.pdf" download="OI Cheat Sheet - The 1 Hour Trader.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Get PDF
+        </a>
+        <a class="btn btn-secondary" href="downloads/oi-change-cheat-sheet.pdf" target="_blank" rel="noopener">View PDF</a>
+      </div>
+      <div class="meta">No sign-up. 540 KB. Everything is also below.</div>
+      <div class="inapp" hidden>
+        <span aria-hidden="true">💡</span>
+        <div><strong>Opened from Instagram?</strong>Instagram’s browser may not save the PDF. Tap <b>⋯</b> at the top right and choose <b>Open in external browser</b>, then tap Get PDF again. Or just read the cheat sheet below.</div>
+      </div>
+    </div>
+
+    <section class="block">
+      <h3>What is Open Interest?</h3>
+      <p><strong>Open Interest (OI)</strong> is the total number of option contracts that are currently active. It tells you <strong>how many positions are still open</strong>, not how many trades happened today.</p>
+      <h3 style="margin-top:24px">What is Change in OI?</h3>
+      <p><strong>Change in OI</strong> shows whether traders are <strong>adding new positions</strong> or <strong>closing existing ones</strong>. It helps you understand <strong>where market participants are becoming more active</strong>.</p>
+    </section>
+
+    <section class="block">
+      <h3>How to read OI change</h3>
+      <div class="oi-table" role="table" aria-label="Call and put OI change interpretation">
+        <div class="oi-row oi-head" role="row">
+          <div role="columnheader">Call &amp; Put OI change</div>
+          <div role="columnheader">Interpretation</div>
+          <div role="columnheader">Bias</div>
+        </div>
+        <div class="oi-row" role="row">
+          <div class="oi-sig" role="cell"><span class="chip">Call OI ↑ <em>Increase</em></span><span class="chip">Put OI ↓ <em>Decrease</em></span></div>
+          <div class="oi-mean" role="cell">Call writing increases. Resistance strengthens.</div>
+          <div role="cell"><span class="bias bias-bear">Bearish</span></div>
+        </div>
+        <div class="oi-row" role="row">
+          <div class="oi-sig" role="cell"><span class="chip">Call OI ↓ <em>Decrease</em></span><span class="chip">Put OI ↑ <em>Increase</em></span></div>
+          <div class="oi-mean" role="cell">Put writing increases. Support strengthens.</div>
+          <div role="cell"><span class="bias bias-bull">Bullish</span></div>
+        </div>
+        <div class="oi-row" role="row">
+          <div class="oi-sig" role="cell"><span class="chip">Call OI ↑ <em>Increase</em></span><span class="chip">Put OI ↑ <em>Increase</em></span></div>
+          <div class="oi-mean" role="cell">Heavy positions on both sides. Wait for confirmation.</div>
+          <div role="cell"><span class="bias bias-neutral">Neutral</span></div>
+        </div>
+        <div class="oi-row" role="row">
+          <div class="oi-sig" role="cell"><span class="chip">Call OI ↓ <em>Decrease</em></span><span class="chip">Put OI ↓ <em>Decrease</em></span></div>
+          <div class="oi-mean" role="cell">Positions are closing. Trend may weaken.</div>
+          <div role="cell"><span class="bias bias-caution">Cautious</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h3>Quick rules</h3>
+      <ul class="rules">
+        <li>Call OI ↑ <span>→</span> Resistance may strengthen</li>
+        <li>Call OI ↓ <span>→</span> Resistance may weaken</li>
+        <li>Put OI ↑ <span>→</span> Support may strengthen</li>
+        <li>Put OI ↓ <span>→</span> Support may weaken</li>
+      </ul>
+      <div class="note"><strong>Remember:</strong> OI is a confirmation tool, not a standalone trading signal. This is for educational purposes only. Not investment advice.</div>
+    </section>
+  </section>
+    <!-- ============ /DETAIL ============ -->
+
+  </section>
+  <!-- ============ /MY OFFERINGS ============ -->
 
   <!-- ============ ABOUT ============ -->
   <section class="pane" id="about" role="tabpanel" aria-labelledby="tab-about" hidden>
@@ -509,6 +788,35 @@ Tell me one thing that got better and one thing that got worse. Keep it short.</
 </footer>
 
 <script>
+  // Light / dark switch. Follows the phone's setting until the visitor picks one.
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+    var label = btn.querySelector('.theme-label');
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function isDark() {
+      var t = root.getAttribute('data-theme');
+      return t ? t === 'dark' : !!(mq && mq.matches);
+    }
+    function sync() {
+      var dark = isDark();
+      root.classList.toggle('is-dark', dark);
+      label.textContent = dark ? 'Light' : 'Dark';
+      var text = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      btn.setAttribute('aria-label', text); btn.title = text;
+    }
+    btn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      root.classList.add('theme-switching');
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      sync();
+      setTimeout(function () { root.classList.remove('theme-switching'); }, 50);
+    });
+    if (mq && mq.addEventListener) mq.addEventListener('change', sync);
+    sync();
+  })();
+
   // In-app browsers (Instagram, Facebook, Threads) often ignore downloads.
   // Show a hint and open the PDF in a new view instead of a silent download.
   if (/Instagram|FBAN|FBAV|Barcelona/i.test(navigator.userAgent)) {
@@ -543,26 +851,47 @@ Tell me one thing that got better and one thing that got worse. Keep it short.</
     });
   });
 
-  // Tabs: each tab shows its pane. A link like /#pnl-prompts opens that tab.
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab:not(:disabled)'));
-  function show(id) {
+  // Navigation. Two tabs (My offerings, About me). Inside My offerings,
+  // the card list or one detail view is shown, driven by the URL hash,
+  // so links like /#pnl-prompts open that detail and Back returns to the list.
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var list = document.getElementById('offer-list');
+  var details = Array.prototype.slice.call(document.querySelectorAll('.detail'));
+  var about = document.getElementById('about');
+  var nav = document.querySelector('.tabs');
+
+  function setTab(id) {
     tabs.forEach(function (t) {
       var on = t.getAttribute('aria-controls') === id;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
   }
+  function route(fromUser) {
+    var id = location.hash.slice(1);
+    var target = id ? document.getElementById(id) : null;
+    if (target && about.contains(target)) {
+      setTab('about');
+    } else {
+      setTab('offerings');
+      var open = null;
+      details.forEach(function (d) { if (target && d.contains(target)) open = d; });
+      list.hidden = !!open;
+      details.forEach(function (d) { d.hidden = d !== open; });
+      if (open && target !== open) { target.scrollIntoView(); return; }
+    }
+    // Keep the tabs in view: after a tap only if they scrolled out of view,
+    // and on a direct link (e.g. /#oi-cheat-sheet) so the content shows first.
+    if (fromUser ? nav.getBoundingClientRect().top < 0 : !!target) nav.scrollIntoView({ block: 'start' });
+  }
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       var id = t.getAttribute('aria-controls');
-      show(id);
-      history.replaceState(null, '', '#' + id);
+      if (location.hash.slice(1) === id) route(false); else location.hash = id;
     });
   });
-  var hash = location.hash.slice(1);
-  var paneIds = tabs.map(function (t) { return t.getAttribute('aria-controls'); });
-  if (paneIds.indexOf(hash) !== -1) show(hash);
-  else if (tabs.length) show(paneIds[0]);
+  window.addEventListener('hashchange', function () { route(true); });
+  route(false);
 </script>
 </body>
 </html>
