@@ -8,6 +8,13 @@
 <meta property="og:title" content="The 1 Hour Trader ⏱️ | Tamil Trading with AI Dev">
 <meta property="og:description" content="Find your trading mistakes with Claude. Free prompts and a PDF guide.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://the-1-hour-trader.github.io/My-Offerings/">
+<meta property="og:image" content="https://the-1-hour-trader.github.io/My-Offerings/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1 Hour Trader. Tamil Trading. Learn, Analyse, Grow.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://the-1-hour-trader.github.io/My-Offerings/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d6b4b'/><text x='32' y='44' font-family='Arial' font-weight='700' font-size='32' fill='white' text-anchor='middle'>1H</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,6 +179,13 @@
   .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
   .btn svg { width: 18px; height: 18px; flex: none; }
   .meta { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .inapp {
+    display: flex; gap: 10px; align-items: flex-start; margin-top: 14px;
+    background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 12px;
+    padding: 12px 14px; font-size: 14px; line-height: 1.5;
+  }
+  .inapp[hidden] { display: none; }
+  .inapp strong { display: block; }
 
   .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
   .jump a {
@@ -297,6 +311,10 @@
         <a class="btn btn-secondary" href="downloads/claude-pnl-prompts.pdf" target="_blank" rel="noopener">View PDF</a>
       </div>
       <div class="meta">No sign-up. 37 KB. You can also copy each prompt below.</div>
+      <div class="inapp" hidden>
+        <span aria-hidden="true">💡</span>
+        <div><strong>Opened from Instagram?</strong>Instagram’s browser may not save the PDF. Tap <b>⋯</b> at the top right and choose <b>Open in external browser</b>, then tap Get PDF again. Or just copy the prompts below.</div>
+      </div>
     </div>
 
     <ul class="jump" aria-label="Jump to">
@@ -447,7 +465,7 @@ Tell me one thing that got better and one thing that got worse. Keep it short.</
       <div>
         <div class="eyebrow">About me</div>
         <h2>Tamil Trading with AI Dev</h2>
-        <p>I’m a part-time options trader. I make short videos in Tamil about what actually happens in my trading, the wins, the losses and the habits behind them, and how I use AI to review it all honestly.</p>
+        <p>My videos are in Tamil and show what really happens in my trading: the wins, the losses and the habits behind them. When I find something that helps, like the prompts I use with Claude, I share it here so you can try it on your own trades.</p>
       </div>
     </div>
 
@@ -491,6 +509,16 @@ Tell me one thing that got better and one thing that got worse. Keep it short.</
 </footer>
 
 <script>
+  // In-app browsers (Instagram, Facebook, Threads) often ignore downloads.
+  // Show a hint and open the PDF in a new view instead of a silent download.
+  if (/Instagram|FBAN|FBAV|Barcelona/i.test(navigator.userAgent)) {
+    document.querySelectorAll('.inapp').forEach(function (el) { el.hidden = false; });
+    document.querySelectorAll('a[download]').forEach(function (a) {
+      a.removeAttribute('download');
+      a.target = '_blank'; a.rel = 'noopener';
+    });
+  }
+
   // Copy buttons
   document.querySelectorAll('.prompt-box').forEach(function (box) {
     var btn = box.querySelector('.copy');
