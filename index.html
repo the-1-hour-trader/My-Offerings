@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 1 Hour Trader ⏱️ | Tamil Trading with AI Dev</title>
+<meta name="description" content="Free resources from The 1 Hour Trader. Get the Claude prompts I use to find trading mistakes in a P&L report.">
+<meta property="og:title" content="The 1 Hour Trader ⏱️ | Tamil Trading with AI Dev">
+<meta property="og:description" content="Find your trading mistakes with Claude. Free prompts and a PDF guide.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d6b4b'/><text x='32' y='44' font-family='Arial' font-weight='700' font-size='32' fill='white' text-anchor='middle'>1H</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f8f6;
+    --surface: #ffffff;
+    --prompt-bg: #edf3f0;
+    --border: #d5e0da;
+    --text: #17211d;
+    --muted: #59645f;
+    --accent: #0d6b4b;
+    --accent-hover: #0a573d;
+    --accent-soft: #e1efe8;
+    --on-accent: #ffffff;
+    --warn-bg: #fff6e0;
+    --warn-border: #edd9a3;
+    --shadow: 0 1px 2px rgba(16, 32, 24, .06), 0 4px 16px rgba(16, 32, 24, .05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1412;
+      --surface: #161d1a;
+      --prompt-bg: #1c2622;
+      --border: #2a3631;
+      --text: #e7ece9;
+      --muted: #9aa6a0;
+      --accent: #3fbf8a;
+      --accent-hover: #5ccf9e;
+      --accent-soft: #1a2d25;
+      --on-accent: #08130e;
+      --warn-bg: #2a2416;
+      --warn-border: #4a3f22;
+      --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1412;
+    --surface: #161d1a;
+    --prompt-bg: #1c2622;
+    --border: #2a3631;
+    --text: #e7ece9;
+    --muted: #9aa6a0;
+    --accent: #3fbf8a;
+    --accent-hover: #5ccf9e;
+    --accent-soft: #1a2d25;
+    --on-accent: #08130e;
+    --warn-bg: #2a2416;
+    --warn-border: #4a3f22;
+    --shadow: none;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+  /* Banner + profile */
+  .banner-wrap { max-width: 1040px; margin: 0 auto; padding: 16px 16px 0; }
+  .banner {
+    display: block; width: 100%; height: auto; aspect-ratio: 2000 / 595;
+    object-fit: cover; border-radius: 16px; background: #0b0f0d;
+  }
+  .profile { display: flex; align-items: center; gap: 14px; margin-top: -44px; position: relative; }
+  .avatar {
+    width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex: none;
+    border: 4px solid var(--bg); background: #0b0f0d;
+  }
+  .profile-text { padding-top: 40px; }
+  .profile .brand { font-size: 18px; color: var(--text); }
+  .tagline { font-size: 14px; color: var(--muted); }
+  .social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .social a {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600;
+    text-decoration: none; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); border-radius: 99px; padding: 8px 18px 8px 12px;
+    transition: border-color .15s;
+  }
+  .social a:hover { border-color: var(--text); }
+  .social svg { width: 22px; height: 22px; flex: none; }
+  footer .links { margin-bottom: 8px; }
+  footer .links a { color: var(--text); font-weight: 500; text-decoration: none; margin: 0 8px; }
+  footer .links a:hover { color: var(--accent); }
+
+  .about-card { display: flex; gap: 20px; align-items: center; }
+  .about-card p { margin: 0; }
+  .avatar-lg { width: 112px; height: 112px; border-color: var(--surface); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .mini { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .mini-title { font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .mini p { margin: 0; font-size: 14px; color: var(--muted); }
+  ul.plain { padding-left: 20px; margin: 12px 0 16px; }
+  ul.plain li { margin-bottom: 6px; }
+
+  /* Header */
+  header { padding: 0 0 24px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--accent); font-weight: 700; font-size: 15px; letter-spacing: .2px;
+  }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--accent); color: var(--on-accent);
+    display: grid; place-items: center; font-size: 13px; font-weight: 700;
+  }
+  header h1 {
+    font-size: clamp(28px, 6vw, 40px); line-height: 1.15;
+    margin: 18px 0 8px; font-weight: 700; letter-spacing: -.5px;
+  }
+  header p.lead { color: var(--muted); margin: 0; max-width: 560px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+    border-bottom: 1px solid var(--border); margin-top: 28px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    font: inherit; font-size: 15px; font-weight: 500; color: var(--muted);
+    padding: 10px 4px 12px; margin-right: 16px; white-space: nowrap;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+  .tab:disabled { cursor: default; opacity: .55; }
+  .tab:disabled:hover { color: var(--muted); }
+  .tab .pill {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px;
+    background: var(--accent-soft); color: var(--accent); margin-left: 6px; vertical-align: 1px;
+  }
+
+  /* Pane */
+  .pane { padding: 28px 0 8px; }
+  .pane[hidden] { display: none; }
+
+  .hero-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .6px; }
+  .hero-card h2 { font-size: clamp(22px, 4.5vw, 28px); line-height: 1.25; margin: 6px 0 8px; }
+  .hero-card p { margin: 0 0 20px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer;
+    border-radius: 10px; padding: 12px 20px; border: 1px solid transparent;
+    transition: background .15s, border-color .15s;
+  }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .meta { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .jump a {
+    display: inline-block; font-size: 13px; font-weight: 500; text-decoration: none;
+    color: var(--text); background: var(--surface); border: 1px solid var(--border);
+    border-radius: 99px; padding: 6px 12px;
+  }
+  .jump a:hover { border-color: var(--accent); color: var(--accent); }
+
+  section.block { margin-top: 40px; scroll-margin-top: 16px; }
+  section.block > h3 { font-size: 22px; margin: 0 0 4px; }
+  section.block > p.sub { color: var(--muted); margin: 0 0 16px; }
+
+  ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 16px 0; }
+  ol.steps li {
+    counter-increment: s; position: relative; padding: 0 0 14px 44px;
+  }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-weight: 700; font-size: 14px; display: grid; place-items: center;
+  }
+  .note {
+    background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 12px;
+    padding: 12px 16px; font-size: 15px;
+  }
+
+  .prompt { margin-top: 24px; }
+  .prompt-head { display: flex; align-items: baseline; gap: 10px; }
+  .prompt-num { color: var(--accent); font-weight: 700; font-size: 17px; min-width: 28px; }
+  .prompt-head h4 { margin: 0; font-size: 17px; }
+  .prompt-when { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
+  .prompt-box {
+    position: relative; background: var(--prompt-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 16px 16px;
+  }
+  .prompt-text {
+    white-space: pre-wrap; word-wrap: break-word; margin: 0; padding-right: 72px;
+    font-family: inherit; font-size: 15px; line-height: 1.6;
+  }
+  .copy {
+    position: absolute; top: 10px; right: 10px;
+    font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px;
+  }
+  .copy:hover { border-color: var(--accent); color: var(--accent); }
+  .copy.done { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  .cta-end {
+    margin-top: 48px; text-align: center; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 16px; padding: 28px 20px;
+  }
+  .cta-end h3 { margin: 0 0 6px; font-size: 20px; }
+  .cta-end p { margin: 0 0 18px; color: var(--muted); }
+
+  footer { padding: 40px 0 48px; color: var(--muted); font-size: 13px; text-align: center; }
+
+  @media (max-width: 640px) {
+    .banner { aspect-ratio: 16 / 9; object-position: 38% center; }
+    .cards { grid-template-columns: 1fr; }
+    .about-card { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 520px) {
+    .profile { margin-top: -36px; }
+    .avatar { width: 76px; height: 76px; }
+    .hero-card { padding: 20px; }
+    .actions .btn { flex: 1 1 100%; }
+    .prompt-text { padding-right: 0; padding-top: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner-wrap">
+  <img class="banner" src="assets/banner.jpg" alt="The 1 Hour Trader at a trading desk. Tamil Trading. Learn, Analyse, Grow." width="2000" height="595">
+</div>
+
+<header class="wrap">
+  <div class="profile">
+    <img class="avatar" src="assets/avatar.jpg" alt="" width="400" height="400">
+    <div class="profile-text">
+      <div class="tagline">Tamil Trading with AI Dev</div>
+    </div>
+  </div>
+  <h1>Trade less. Review more.</h1>
+  <p class="lead">I’m a part-time options trader. In my videos I look at my own trades honestly, and I use AI tools like Claude to find what is really costing me money. Everything I share on Instagram lives here, free.</p>
+  <div class="social">
+    <a href="https://www.instagram.com/1_hour_options_trader/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><rect x="6.5" y="6.5" width="11" height="11" rx="5.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/></svg>
+      Follow on Instagram
+    </a>
+    <a href="https://www.youtube.com/@The1HourOptionsTrader" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.8v6.4l5.5-3.2z" fill="#fff"/></svg>
+      Subscribe on YouTube
+    </a>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Offerings">
+    <button class="tab" role="tab" id="tab-pnl-prompts" aria-controls="pnl-prompts" aria-selected="true">
+      P&amp;L prompts<span class="pill">Free PDF</span>
+    </button>
+    <button class="tab" role="tab" id="tab-about" aria-controls="about" aria-selected="false">About me</button>
+    <button class="tab" role="tab" disabled aria-disabled="true">More coming soon</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ OFFERING: P&L prompts ============ -->
+  <section class="pane" id="pnl-prompts" role="tabpanel" aria-labelledby="tab-pnl-prompts">
+
+    <div class="hero-card">
+      <div class="eyebrow">Free PDF · 6 pages</div>
+      <h2>Find your trading mistakes with Claude</h2>
+      <p>The 3 prompts from my P&amp;L analysis video, plus updated versions you can try on your own P&amp;L report.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="downloads/claude-pnl-prompts.pdf" download="Claude PnL Prompts - The 1 Hour Trader.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Get PDF
+        </a>
+        <a class="btn btn-secondary" href="downloads/claude-pnl-prompts.pdf" target="_blank" rel="noopener">View PDF</a>
+      </div>
+      <div class="meta">No sign-up. 37 KB. You can also copy each prompt below.</div>
+    </div>
+
+    <ul class="jump" aria-label="Jump to">
+      <li><a href="#before">Before you start</a></li>
+      <li><a href="#video-prompts">The 3 prompts</a></li>
+      <li><a href="#updated">Updated versions</a></li>
+      <li><a href="#next">What to ask next</a></li>
+    </ul>
+
+    <section class="block" id="before">
+      <h3>Before you start</h3>
+      <ol class="steps">
+        <li>Download your P&amp;L report from your broker as an Excel or CSV file.</li>
+        <li><strong>Remove your personal details:</strong> name, client ID, PAN, phone, email and bank details. Check the file name too.</li>
+        <li>Keep these columns: contract name, buy date, sell date, quantity, buy price, sell price and P&amp;L. Keep the trade time too, if your report has it.</li>
+        <li>Attach the file in a new Claude chat and paste the prompts one by one, in the same chat.</li>
+      </ol>
+      <div class="note">Claude can make mistakes. Match the net P&amp;L it gives you with your broker report before you trust the rest.</div>
+    </section>
+
+    <section class="block" id="video-prompts">
+      <h3>The 3 prompts I used</h3>
+      <p class="sub">These are the exact prompts from the video.</p>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">1</span><h4>General analysis</h4></div>
+        <p class="prompt-when">Paste this with your file. Change the first two lines to match your trading.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">This is my real F&amp;O P&amp;L report from my broker, before charges. I'm a part-time options trader.
+
+Don't give trade ideas or predictions. Only look at my past trades. Use code.
+A position = all rows with the same contract and the same buy date.
+
+Tell me: number of positions, win rate, average win, average loss and net P&amp;L.
+Then tell me in 2–3 simple lines: what is the main problem here?
+Keep it short and simple.</pre></div>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">2</span><h4>Top 3 mistakes</h4></div>
+        <p class="prompt-when">Paste this after you get the first answer. Change the first sentence if you don’t win most of your trades.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">I win most of my trades but still lose money. Find my top 3 mistakes, ranked by money lost. One simple line each, with the number.</pre></div>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">3</span><h4>The pattern</h4></div>
+        <p class="prompt-when">Paste this last.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">Are these 3 mistakes connected? Is there one behaviour pattern behind them?
+Explain it in simple words, with the key number.</pre></div>
+      </div>
+    </section>
+
+    <section class="block" id="updated">
+      <h3>Updated versions</h3>
+      <p class="sub">Same 3 steps, with more checks. Fill in the [brackets] before you paste.</p>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">1+</span><h4>General analysis with a file check</h4></div>
+        <p class="prompt-when">Use this if you trade differently from me, or your report has many columns.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">This is my real P&amp;L report from my broker. I trade [options / futures / stocks], mostly [intraday / overnight / swing].
+
+Don't give trade ideas or predictions. Only look at my past trades. Use code.
+
+First, check the file. Tell me the date range, how many rows you used, any rows you skipped, and whether charges are included. If a column is unclear, ask me before you calculate.
+
+A position = all rows with the same contract and the same buy date.
+
+Then tell me: number of positions, win rate, average win, average loss, net P&amp;L, and how much of my loss came from my 10 worst positions.
+End with 2–3 simple lines: what is the main problem here?</pre></div>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">2+</span><h4>Top 3 mistakes, guided</h4></div>
+        <p class="prompt-when">Use this if the short prompt 2 gives you a general answer.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">My P&amp;L is in the file. Find my top 3 mistakes from this data.
+
+Check things like: adding to a trade after buying, position size, how many trades I take in a day, expiry day trades, and holding overnight.
+For each mistake, compare the days I did it vs the days I didn't.
+Rank the top 3 by money lost. One simple line each, with the number.</pre></div>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">2++</span><h4>Double-check the mistakes</h4></div>
+        <p class="prompt-when">Paste this after prompt 2 or 2+.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">Check your top 3 mistakes again.
+
+For each one, tell me how many trades it is based on. If that is too few to trust, say so.
+Do the same trades appear in more than one mistake? If yes, show the overlap, so I don't count the same loss twice.
+If my file doesn't have enough detail to prove something, tell me what is missing.</pre></div>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">3+</span><h4>The pattern, tested</h4></div>
+        <p class="prompt-when">Use this in place of prompt 3. It asks Claude to test the link, not only explain it.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">Are these 3 mistakes connected? Is there one behaviour pattern behind them?
+
+Show me the days when all 3 happened together, and the total P&amp;L of those days.
+Then remove the first mistake from the data and show me what happens to the other two.
+If they are not connected, say so. Don't force a story.
+Explain it in simple words, with the key number.</pre></div>
+      </div>
+    </section>
+
+    <section class="block" id="next">
+      <h3>What to ask next</h3>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">A</span><h4>Turn it into one rule</h4></div>
+        <p class="prompt-when">Use this after you find your pattern.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">From these results, help me write one rule to fix my biggest mistake.
+
+The rule must be simple, and I must be able to check it with yes or no after every trade.
+Show me how many of my past trades broke this rule, and their total P&amp;L.
+Don't suggest any trades.</pre></div>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">B</span><h4>Monthly check</h4></div>
+        <p class="prompt-when">Attach your old and new reports, with personal details removed.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">Here is my new P&amp;L report for [month]. My rule was: [write your rule].
+
+Did I follow it? Tell me how many times I broke it and what it cost me.
+Compare my win rate, average win and average loss with the last report.
+Tell me one thing that got better and one thing that got worse. Keep it short.</pre></div>
+      </div>
+
+      <div class="prompt">
+        <div class="prompt-head"><span class="prompt-num">C</span><h4>Get the answer in Tamil</h4></div>
+        <p class="prompt-when">Paste this after any answer.</p>
+        <div class="prompt-box"><button class="copy" type="button">Copy</button><pre class="prompt-text">Explain the same answer in simple Tamil. Keep trading words like stop loss, lot and expiry in English. Don't change any numbers.</pre></div>
+      </div>
+    </section>
+
+    <div class="cta-end">
+      <h3>Keep it handy</h3>
+      <p>Save the PDF so you have every prompt when you open your next P&amp;L report.</p>
+      <a class="btn btn-primary" href="downloads/claude-pnl-prompts.pdf" download="Claude PnL Prompts - The 1 Hour Trader.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Get PDF
+      </a>
+    </div>
+  </section>
+  <!-- ============ /OFFERING ============ -->
+
+  <!-- ============ ABOUT ============ -->
+  <section class="pane" id="about" role="tabpanel" aria-labelledby="tab-about" hidden>
+    <div class="hero-card about-card">
+      <img class="avatar avatar-lg" src="assets/avatar.jpg" alt="The 1 Hour Trader" width="400" height="400">
+      <div>
+        <div class="eyebrow">About me</div>
+        <h2>Tamil Trading with AI Dev</h2>
+        <p>I’m a part-time options trader. I make short videos in Tamil about what actually happens in my trading, the wins, the losses and the habits behind them, and how I use AI to review it all honestly.</p>
+      </div>
+    </div>
+
+    <section class="block">
+      <h3>What I believe</h3>
+      <div class="cards">
+        <div class="mini">
+          <div class="mini-title">Learn</div>
+          <p>Trading is a skill. You get better by studying your own mistakes, not by chasing tips.</p>
+        </div>
+        <div class="mini">
+          <div class="mini-title">Analyse</div>
+          <p>Your P&amp;L report already has the answers. I use AI to read it honestly, with numbers, not feelings.</p>
+        </div>
+        <div class="mini">
+          <div class="mini-title">Grow</div>
+          <p>Fix one rule at a time. Check it every month. Small, boring changes are what last.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h3>What you’ll find here</h3>
+      <ul class="plain">
+        <li>Free prompts and PDFs from my videos, ready to copy</li>
+        <li>New resources as I make new videos</li>
+        <li>No trade calls, no tips, no predictions</li>
+      </ul>
+      <div class="note">Everything here is for learning only. It is not investment advice. Trading in F&amp;O carries high risk.</div>
+    </section>
+  </section>
+  <!-- ============ /ABOUT ============ -->
+
+</main>
+
+<footer class="wrap">
+  <div class="links">
+    <a href="https://www.instagram.com/1_hour_options_trader/" target="_blank" rel="noopener">Instagram</a>·<a href="https://www.youtube.com/@The1HourOptionsTrader" target="_blank" rel="noopener">YouTube</a>
+  </div>
+  The 1 Hour Trader · For learning only, not investment advice.
+</footer>
+
+<script>
+  // Copy buttons
+  document.querySelectorAll('.prompt-box').forEach(function (box) {
+    var btn = box.querySelector('.copy');
+    var text = box.querySelector('.prompt-text').innerText;
+    btn.addEventListener('click', function () {
+      var done = function () {
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // Tabs: each tab shows its pane. A link like /#pnl-prompts opens that tab.
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab:not(:disabled)'));
+  function show(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var id = t.getAttribute('aria-controls');
+      show(id);
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+  var hash = location.hash.slice(1);
+  var paneIds = tabs.map(function (t) { return t.getAttribute('aria-controls'); });
+  if (paneIds.indexOf(hash) !== -1) show(hash);
+  else if (tabs.length) show(paneIds[0]);
+</script>
+</body>
+</html>
