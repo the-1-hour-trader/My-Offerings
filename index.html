@@ -308,6 +308,12 @@
   .offer-more:hover { text-decoration: underline; }
   .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 99px; }
   .btn-sm svg { width: 16px; height: 16px; }
+  .offer-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+  .video {
+    position: relative; aspect-ratio: 16 / 9; margin: 0 0 16px;
+    border-radius: 12px; overflow: hidden; background: #000; border: 1px solid var(--border);
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .offer-soon { display: flex; gap: 16px; padding: 16px; border-style: dashed; background: transparent; box-shadow: none; }
   .offer-soon .offer-body h3 { color: var(--muted); }
   .offer-soon a { color: var(--accent); font-weight: 600; }
@@ -416,7 +422,10 @@
         </a>
         <div class="offer-actions">
           <a class="offer-more" href="#pnl-prompts">See details <span aria-hidden="true">→</span></a>
-          <a class="btn btn-primary btn-sm" href="downloads/claude-pnl-prompts.pdf" download="Claude PnL Prompts - The 1 Hour Trader.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Free PDF</a>
+          <div class="offer-btns">
+            <a class="btn btn-secondary btn-sm" href="https://youtu.be/Sb4iO0_23ds" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg> Watch video</a>
+            <a class="btn btn-primary btn-sm" href="downloads/claude-pnl-prompts.pdf" download="Claude PnL Prompts - The 1 Hour Trader.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Free PDF</a>
+          </div>
         </div>
       </article>
       <article class="offer-card">
@@ -466,6 +475,9 @@
       <div class="eyebrow">Free PDF · 6 pages</div>
       <h2>Find your trading mistakes with Claude</h2>
       <p>The 3 prompts from my P&amp;L analysis video, plus updated versions you can try on your own P&amp;L report.</p>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/Sb4iO0_23ds" title="P&amp;L analysis with Claude – The 1 Hour Trader" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
       <div class="actions">
         <a class="btn btn-primary" href="downloads/claude-pnl-prompts.pdf" download="Claude PnL Prompts - The 1 Hour Trader.pdf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -500,7 +512,7 @@
 
     <section class="block" id="video-prompts">
       <h3>The 3 prompts I used</h3>
-      <p class="sub">These are the exact prompts from the video.</p>
+      <p class="sub">These are the exact prompts from <a href="https://youtu.be/Sb4iO0_23ds" target="_blank" rel="noopener">the video</a>.</p>
 
       <div class="prompt">
         <div class="prompt-head"><span class="prompt-num">1</span><h4>General analysis</h4></div>
